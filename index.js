@@ -4,9 +4,9 @@ function markAsDone(todos) {
 
 function transform(index, todos, modifiedTodos){
     if(index < todos.length){
-        // on this line - prepend the string 'done - ' to each `todo` description
-        // on this line - call transform recursively
-        return modifiedTodos
+        modifiedTodos[index] = 'done - ' + todos[index];
+        index++;
+        return transform(index, todos, modifiedTodos);
     }else{
         return modifiedTodos
     }
